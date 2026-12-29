@@ -1,4 +1,3 @@
-
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -23,19 +22,12 @@ test.describe('Accessibility Audit - WCAG 2.2 AA', () => {
       await expect(page.locator('body')).toBeVisible();
 
       const accessibilityScan = await new AxeBuilder({ page })
-        .withTags([
-          'wcag2a',
-          'wcag2aa',
-          'wcag21a',
-          'wcag21aa',
-          'wcag22aa',
-        ])
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
 
       const seriousViolations = accessibilityScan.violations.filter(
         (violation) =>
-          violation.impact === 'critical' ||
-          violation.impact === 'serious',
+          violation.impact === 'critical' || violation.impact === 'serious',
       );
 
       if (seriousViolations.length > 0) {

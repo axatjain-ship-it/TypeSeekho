@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react';
 
 import {
@@ -21,12 +20,14 @@ const FINGER_DETAILS: Record<
   'Left Ring': {
     hand: 'Left hand',
     description: 'Your left ring finger.',
-    instruction: 'Use this finger for W, S, and X, and their assigned number-row keys.',
+    instruction:
+      'Use this finger for W, S, and X, and their assigned number-row keys.',
   },
   'Left Middle': {
     hand: 'Left hand',
     description: 'Your left middle finger.',
-    instruction: 'Use this finger for E, D, and C, and their assigned number-row keys.',
+    instruction:
+      'Use this finger for E, D, and C, and their assigned number-row keys.',
   },
   'Left Index': {
     hand: 'Left hand',
@@ -43,12 +44,14 @@ const FINGER_DETAILS: Record<
   'Right Middle': {
     hand: 'Right hand',
     description: 'Your right middle finger.',
-    instruction: 'Use this finger for I, K, and comma, and their assigned number-row keys.',
+    instruction:
+      'Use this finger for I, K, and comma, and their assigned number-row keys.',
   },
   'Right Ring': {
     hand: 'Right hand',
     description: 'Your right ring finger.',
-    instruction: 'Use this finger for O, L, and period, and their assigned number-row keys.',
+    instruction:
+      'Use this finger for O, L, and period, and their assigned number-row keys.',
   },
   'Right Pinky': {
     hand: 'Right hand',
@@ -59,7 +62,8 @@ const FINGER_DETAILS: Record<
   Thumb: {
     hand: 'Both hands',
     description: 'Use either thumb comfortably.',
-    instruction: 'Use your thumb to press the space bar. Most typists use their preferred thumb.',
+    instruction:
+      'Use your thumb to press the space bar. Most typists use their preferred thumb.',
   },
 };
 
@@ -99,8 +103,10 @@ function getKeyStyle(key: KeyboardKey, selected: boolean) {
 export function HelpPage() {
   const [selectedKey, setSelectedKey] = useState<KeyboardKey>(() => {
     const homeRow = KEYBOARD_LAYOUT.find((row) => row.id === 'home');
-    return homeRow?.keys.find((key) => key.label === 'F') ??
-      KEYBOARD_LAYOUT[0].keys[0];
+    return (
+      homeRow?.keys.find((key) => key.label === 'F') ??
+      KEYBOARD_LAYOUT[0].keys[0]
+    );
   });
 
   const selectedFinger = selectedKey.finger;
@@ -148,9 +154,7 @@ export function HelpPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <article className="rounded-panel border border-border bg-surface p-5">
             <p className="text-sm font-semibold text-primary">LEFT HAND</p>
-            <p className="mt-3 text-2xl font-bold tracking-[0.3em]">
-              A S D F
-            </p>
+            <p className="mt-3 text-2xl font-bold tracking-[0.3em]">A S D F</p>
             <p className="mt-2 text-sm leading-6 text-ink-soft">
               Little finger on A, ring finger on S, middle finger on D, and
               index finger on F.
@@ -159,9 +163,7 @@ export function HelpPage() {
 
           <article className="rounded-panel border border-border bg-surface p-5">
             <p className="text-sm font-semibold text-primary">RIGHT HAND</p>
-            <p className="mt-3 text-2xl font-bold tracking-[0.3em]">
-              J K L ;
-            </p>
+            <p className="mt-3 text-2xl font-bold tracking-[0.3em]">J K L ;</p>
             <p className="mt-2 text-sm leading-6 text-ink-soft">
               Index finger on J, middle finger on K, ring finger on L, and
               little finger on semicolon.
@@ -180,9 +182,9 @@ export function HelpPage() {
             <div>
               <h3 className="font-bold">Feel the F and J bumps</h3>
               <p className="mt-2 text-sm leading-6 text-ink-soft">
-                Most standard QWERTY keyboards have small raised marks on F
-                and J. Place your index fingers on these bumps without looking
-                down. They help you find the home row by touch.
+                Most standard QWERTY keyboards have small raised marks on F and
+                J. Place your index fingers on these bumps without looking down.
+                They help you find the home row by touch.
               </p>
             </div>
           </div>
@@ -297,8 +299,8 @@ export function HelpPage() {
             Which finger owns each key?
           </h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
-            Each finger has a group of keys to reach. Your index fingers cover
-            a wider area than the other fingers.
+            Each finger has a group of keys to reach. Your index fingers cover a
+            wider area than the other fingers.
           </p>
         </div>
 
@@ -308,8 +310,9 @@ export function HelpPage() {
               key={finger}
               type="button"
               onClick={() => {
-                const anchor = KEYBOARD_LAYOUT.find((row) => row.id === 'home')
-                  ?.keys.find((key) => key.finger === finger);
+                const anchor = KEYBOARD_LAYOUT.find(
+                  (row) => row.id === 'home',
+                )?.keys.find((key) => key.finger === finger);
 
                 if (anchor) setSelectedKey(anchor);
               }}
@@ -387,7 +390,9 @@ export function HelpPage() {
 
       {/* Practice reminder */}
       <section className="rounded-panel border border-primary/30 bg-surface-tint p-6">
-        <h2 className="text-xl font-bold">Build the habit one lesson at a time</h2>
+        <h2 className="text-xl font-bold">
+          Build the habit one lesson at a time
+        </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
           Start slowly, use the correct fingers, and focus on accuracy before
           speed. With regular practice, the movements will become more natural.

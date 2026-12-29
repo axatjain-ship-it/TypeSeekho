@@ -7,67 +7,70 @@ progress tracking\
 **Architecture:** Local-first, static deployment, no required paid
 backend
 
-------------------------------------------------------------------------
+---
 
 ## 1. Core decisions
 
-  -----------------------------------------------------------------------------
-  Layer                Technology        Purpose              Cost
-  -------------------- ----------------- -------------------- -----------------
-  Language             TypeScript        Type safety across   Free
-                                         the application
+---
 
-  UI library           React             Interactive lessons, Free
-                                         drills, games, and
-                                         dashboards
+Layer Technology Purpose Cost
 
-  Build tool and dev   Vite              Fast development and Free
-  server                                 static production
-                                         builds
+---
 
-  Routing              React Router      Navigation between   Free
-                                         app sections
+Language TypeScript Type safety across Free
+the application
 
-  Styling              Tailwind CSS      Responsive styling   Free
-                                         and design tokens
+UI library React Interactive lessons, Free
+drills, games, and
+dashboards
 
-  UI primitives        shadcn/ui + Radix Accessible,          Free
-                       UI                customizable
-                                         interface components
+Build tool and dev Vite Fast development and Free
+server static production
+builds
 
-  Icons                Lucide React      Consistent interface Free
-                                         icons
+Routing React Router Navigation between Free
+app sections
 
-  Local persistence    IndexedDB through Persist progress     Free
-                       Dexie.js          across reloads and
-                                         browser restarts
+Styling Tailwind CSS Responsive styling Free
+and design tokens
 
-  Charts               Recharts          Progress and         Free
-                                         typing-performance
-                                         charts
+UI primitives shadcn/ui + Radix Accessible, Free
+UI customizable
+interface components
 
-  Unit/component tests Vitest + React    Test calculations    Free
-                       Testing Library   and UI behavior
+Icons Lucide React Consistent interface Free
+icons
 
-  End-to-end tests     Playwright        Test complete user   Free
-                                         journeys
+Local persistence IndexedDB through Persist progress Free
+Dexie.js across reloads and
+browser restarts
 
-  Accessibility checks axe-core          Automated            Free
-                                         accessibility checks
+Charts Recharts Progress and Free
+typing-performance
+charts
 
-  Formatting/linting   Prettier + ESLint Consistent,          Free
-                                         maintainable code
+Unit/component tests Vitest + React Test calculations Free
+Testing Library and UI behavior
 
-  Version control      Git + GitHub Free Source control and   Free
-                                         repository hosting
+End-to-end tests Playwright Test complete user Free
+journeys
 
-  Hosting              Cloudflare Pages  Host the static      Free plan
-                       Free              production build
+Accessibility checks axe-core Automated Free
+accessibility checks
 
-  Optional future      Supabase Free,    Accounts and         Free plan with
-  cloud sync           only if needed    cross-device         limits
-                                         synchronization
-  -----------------------------------------------------------------------------
+Formatting/linting Prettier + ESLint Consistent, Free
+maintainable code
+
+Version control Git + GitHub Free Source control and Free
+repository hosting
+
+Hosting Cloudflare Pages Host the static Free plan
+Free production build
+
+Optional future Supabase Free, Accounts and Free plan with
+cloud sync only if needed cross-device limits
+synchronization
+-----------------------------------------------------------------------------
 
 **No paid service is required for the MVP.** The application must work
 without accounts, a server, API keys, or a cloud database.
@@ -75,7 +78,7 @@ without accounts, a server, API keys, or a cloud database.
 Free plans and quotas can change. Do not add a service that requires
 payment to keep the MVP running.
 
-------------------------------------------------------------------------
+---
 
 ## 2. Why use React + Vite instead of Next.js?
 
@@ -93,11 +96,11 @@ framework before the product needs one.
 Next.js is not required for the MVP. Reconsider it only if server
 rendering or substantial server-side functionality becomes necessary.
 
-------------------------------------------------------------------------
+---
 
 ## 3. Application architecture
 
-``` text
+```text
 User
   |
   v
@@ -144,7 +147,7 @@ WPM, accuracy, error counts, duration, and per-key correct/incorrect
 totals. If sample prompts are part of the curriculum, keep those prompts
 in application content rather than recording users' input.
 
-------------------------------------------------------------------------
+---
 
 ## 4. Data storage
 
@@ -155,49 +158,52 @@ Use IndexedDB for structured local progress. It is more suitable than
 
 Suggested local tables:
 
-  -----------------------------------------------------------------------
-  Table                               Example fields
-  ----------------------------------- -----------------------------------
-  `lessonProgress`                    `lessonId`, `completed`,
-                                      `bestAccuracy`, `bestWpm`, `stars`,
-                                      `updatedAt`
+---
 
-  `lessonAttempts`                    `id`, `lessonId`, `wpm`,
-                                      `accuracy`, `errorCount`,
-                                      `durationMs`, `createdAt`
+Table Example fields
 
-  `practiceSessions`                  `id`, `drillType`, `wpm`,
-                                      `accuracy`, `durationMs`,
-                                      `createdAt`
+---
 
-  `gameSessions`                      `id`, `gameType`, `score`,
-                                      `accuracy`, `durationMs`,
-                                      `createdAt`
+`lessonProgress` `lessonId`, `completed`,
+`bestAccuracy`, `bestWpm`, `stars`,
+`updatedAt`
 
-  `typingTests`                       `id`, `durationSeconds`, `wpm`,
-                                      `accuracy`, `errorCount`,
-                                      `createdAt`
+`lessonAttempts` `id`, `lessonId`, `wpm`,
+`accuracy`, `errorCount`,
+`durationMs`, `createdAt`
 
-  `keyStats`                          `key`, `correctCount`,
-                                      `incorrectCount`, `updatedAt`
+`practiceSessions` `id`, `drillType`, `wpm`,
+`accuracy`, `durationMs`,
+`createdAt`
 
-  `achievements`                      `achievementId`, `unlockedAt`
+`gameSessions` `id`, `gameType`, `score`,
+`accuracy`, `durationMs`,
+`createdAt`
 
-  `settings`                          `key`, `value`
-  -----------------------------------------------------------------------
+`typingTests` `id`, `durationSeconds`, `wpm`,
+`accuracy`, `errorCount`,
+`createdAt`
+
+`keyStats` `key`, `correctCount`,
+`incorrectCount`, `updatedAt`
+
+`achievements` `achievementId`, `unlockedAt`
+
+`settings` `key`, `value`
+-----------------------------------------------------------------------
 
 Use TypeScript types for these records and version Dexie database
 migrations when the schema changes.
 
 ### Data controls
 
--   Provide a clear-progress action with a confirmation step.
--   Provide export/import of a progress backup if feasible.
--   Handle missing, corrupt, or outdated local data gracefully.
--   Explain that clearing browser site data can erase local progress.
--   Do not promise that local browser storage is a permanent backup.
+- Provide a clear-progress action with a confirmation step.
+- Provide export/import of a progress backup if feasible.
+- Handle missing, corrupt, or outdated local data gracefully.
+- Explain that clearing browser site data can erase local progress.
+- Do not promise that local browser storage is a permanent backup.
 
-------------------------------------------------------------------------
+---
 
 ## 5. Typing engine and metrics
 
@@ -218,7 +224,7 @@ Keep lesson content, keyboard mappings, scoring rules, and thresholds in
 configuration or typed data files rather than scattering them throughout
 components.
 
-------------------------------------------------------------------------
+---
 
 ## 6. State management and routing
 
@@ -234,38 +240,40 @@ data in several global state stores.
 
 ### Suggested routes
 
-  Route                      Purpose
-  -------------------------- -----------------------------------------
-  `/`                        Home dashboard
-  `/learn`                   10-lesson curriculum
-  `/learn/:lessonId`         Individual lesson
-  `/practice`                Practice drills
-  `/play`                    Game selection
-  `/play/catch-the-letter`   Catch the Letter
-  `/play/rocket-typing`      Rocket Typing
-  `/test`                    Timed typing tests
-  `/progress`                Statistics and weak-key recommendations
-  `/help`                    Help and finger guide
-  `/privacy`                 Privacy information
+Route Purpose
 
-------------------------------------------------------------------------
+---
+
+`/` Home dashboard
+`/learn` 10-lesson curriculum
+`/learn/:lessonId` Individual lesson
+`/practice` Practice drills
+`/play` Game selection
+`/play/catch-the-letter` Catch the Letter
+`/play/rocket-typing` Rocket Typing
+`/test` Timed typing tests
+`/progress` Statistics and weak-key recommendations
+`/help` Help and finger guide
+`/privacy` Privacy information
+
+---
 
 ## 7. Styling and design system
 
--   **Tailwind CSS:** layout, responsive design, spacing, and utility
-    styles.
--   **shadcn/ui:** customizable accessible components where appropriate.
--   **Radix UI:** accessible primitives used by selected components.
--   **Lucide React:** icons.
--   **Recharts:** charts on the Progress page.
--   **CSS variables:** shared color, radius, and theme tokens.
+- **Tailwind CSS:** layout, responsive design, spacing, and utility
+  styles.
+- **shadcn/ui:** customizable accessible components where appropriate.
+- **Radix UI:** accessible primitives used by selected components.
+- **Lucide React:** icons.
+- **Recharts:** charts on the Progress page.
+- **CSS variables:** shared color, radius, and theme tokens.
 
 Keep the interface responsive and keyboard-accessible. Use visible focus
 states, readable contrast, and labels that do not rely on color alone.
 Typing activities should prioritize physical-keyboard use while
 remaining usable on smaller screens.
 
-------------------------------------------------------------------------
+---
 
 ## 8. Testing and code quality
 
@@ -287,7 +295,7 @@ removes saved records. - Typed text is not sent to analytics.
 Run automated accessibility checks with axe-core and perform manual
 keyboard-navigation checks.
 
-------------------------------------------------------------------------
+---
 
 ## 9. Deployment and Git workflow
 
@@ -313,7 +321,7 @@ available at no cost.
 
 Typical commands after project setup:
 
-``` bash
+```bash
 npm install
 npm run dev
 npm run test
@@ -323,7 +331,7 @@ npm run preview
 
 The exact scripts must match `package.json`.
 
-------------------------------------------------------------------------
+---
 
 ## 10. Optional cloud synchronization --- future phase only
 
@@ -342,7 +350,7 @@ local-data recovery.
 Do not introduce cloud sync if the required usage exceeds free quotas
 and the project must remain at ₹0.
 
-------------------------------------------------------------------------
+---
 
 ## 11. Cost policy
 
@@ -368,7 +376,7 @@ change. The initial local-first, static-hosted MVP minimizes cost risk,
 but no third-party hosting provider can be guaranteed to remain free
 forever.
 
-------------------------------------------------------------------------
+---
 
 ## 12. Recommended implementation order
 

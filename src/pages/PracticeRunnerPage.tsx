@@ -1,6 +1,11 @@
-
 import { useCallback, useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
 
 import {
   TypingExerciseCanvas,
@@ -31,8 +36,7 @@ export function PracticeRunnerPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const locationState =
-    location.state as PracticeRunnerLocationState | null;
+  const locationState = location.state as PracticeRunnerLocationState | null;
 
   const drill = practiceDrills.find((item) => item.id === drillId);
   const isPersonalizedDrill = drillId === 'personalized-weak-keys';
@@ -116,11 +120,7 @@ export function PracticeRunnerPage() {
     setRunId((current) => current + 1);
   };
 
-  if (
-    !drillId ||
-    (!drill && !isPersonalizedDrill) ||
-    !promptText.trim()
-  ) {
+  if (!drillId || (!drill && !isPersonalizedDrill) || !promptText.trim()) {
     return <Navigate to="/practice" replace />;
   }
 
@@ -153,8 +153,8 @@ export function PracticeRunnerPage() {
           </h1>
 
           <p className="mt-2 text-slate-600">
-            Focus on accuracy, maintain a steady rhythm, and use the
-            highlighted finger guidance to improve your technique.
+            Focus on accuracy, maintain a steady rhythm, and use the highlighted
+            finger guidance to improve your technique.
           </p>
         </div>
 
@@ -173,9 +173,7 @@ export function PracticeRunnerPage() {
         aria-label="Drill information"
         className="rounded-2xl border border-slate-200 bg-white p-5"
       >
-        <h2 className="mb-2 text-sm font-bold text-slate-900">
-          Keys covered
-        </h2>
+        <h2 className="mb-2 text-sm font-bold text-slate-900">Keys covered</h2>
 
         <p className="break-words font-mono text-sm leading-6 text-slate-600">
           {coveredKeys}

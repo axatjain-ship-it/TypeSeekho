@@ -1,4 +1,3 @@
-
 import { expect, test } from '@playwright/test';
 
 test('homepage has the TypeSeekho page title', async ({ page }) => {

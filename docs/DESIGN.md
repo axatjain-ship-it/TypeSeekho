@@ -40,17 +40,17 @@ The public Engado website presents itself with a conversational headline, a prom
 
 ### Adapt these patterns to TypeSeekho
 
-| Reference pattern | TypeSeekho adaptation |
-|---|---|
-| Large, confident hero headline | “Learn to type without looking down.” |
-| Small eyebrow labels | “YOUR LEARNING SPACE”, “LESSON 03”, “TODAY’S PRACTICE” |
-| Prominent primary CTA | “Start learning” or “Continue lesson” |
-| Product cards illustrating a concept | Lesson cards, typing-test preview, weak-key summary |
-| Numbered process steps | Guided learning path and lesson progression |
-| Compact feature lists and chips | Keys covered, lesson level, estimated practice time |
-| Repeated CTA at key decision points | Start lesson, practise weak keys, take a test |
-| Conversational microcopy | Friendly, specific messages after success or mistakes |
-| Structured footer | Learn, Practice, Play, Test, Help, Privacy |
+| Reference pattern                    | TypeSeekho adaptation                                  |
+| ------------------------------------ | ------------------------------------------------------ |
+| Large, confident hero headline       | “Learn to type without looking down.”                  |
+| Small eyebrow labels                 | “YOUR LEARNING SPACE”, “LESSON 03”, “TODAY’S PRACTICE” |
+| Prominent primary CTA                | “Start learning” or “Continue lesson”                  |
+| Product cards illustrating a concept | Lesson cards, typing-test preview, weak-key summary    |
+| Numbered process steps               | Guided learning path and lesson progression            |
+| Compact feature lists and chips      | Keys covered, lesson level, estimated practice time    |
+| Repeated CTA at key decision points  | Start lesson, practise weak keys, take a test          |
+| Conversational microcopy             | Friendly, specific messages after success or mistakes  |
+| Structured footer                    | Learn, Practice, Play, Test, Help, Privacy             |
 
 Do not copy Engado's exact logo, copy, illustrations, visual assets, or business-specific styling. Use the reference as inspiration for hierarchy and composition rather than a pixel-for-pixel replica.
 
@@ -62,21 +62,21 @@ The following palette is a proposed TypeSeekho system inspired by the reference'
 
 ### 3.1 Core tokens
 
-| Token | Hex | Usage |
-|---|---|---|
-| `--color-ink` | `#20231F` | Main text, strong headings |
-| `--color-ink-soft` | `#53584F` | Secondary text |
-| `--color-paper` | `#FAF9F6` | Main page background |
-| `--color-surface` | `#FFFFFF` | Cards, menus, inputs |
-| `--color-surface-tint` | `#F0F1E9` | Subtle alternate sections |
-| `--color-border` | `#DCDDD4` | Card outlines, separators |
-| `--color-primary` | `#365B45` | Primary buttons, active navigation |
-| `--color-primary-hover` | `#294735` | Hover/pressed primary actions |
-| `--color-accent` | `#D9F36A` | Small energetic highlights, progress accents |
-| `--color-success` | `#26734D` | Correct answer, completed lesson |
-| `--color-warning` | `#A65B12` | Caution and non-blocking warnings |
-| `--color-error` | `#B33A32` | Incorrect input and errors |
-| `--color-info` | `#3567A8` | Informational feedback |
+| Token                   | Hex       | Usage                                        |
+| ----------------------- | --------- | -------------------------------------------- |
+| `--color-ink`           | `#20231F` | Main text, strong headings                   |
+| `--color-ink-soft`      | `#53584F` | Secondary text                               |
+| `--color-paper`         | `#FAF9F6` | Main page background                         |
+| `--color-surface`       | `#FFFFFF` | Cards, menus, inputs                         |
+| `--color-surface-tint`  | `#F0F1E9` | Subtle alternate sections                    |
+| `--color-border`        | `#DCDDD4` | Card outlines, separators                    |
+| `--color-primary`       | `#365B45` | Primary buttons, active navigation           |
+| `--color-primary-hover` | `#294735` | Hover/pressed primary actions                |
+| `--color-accent`        | `#D9F36A` | Small energetic highlights, progress accents |
+| `--color-success`       | `#26734D` | Correct answer, completed lesson             |
+| `--color-warning`       | `#A65B12` | Caution and non-blocking warnings            |
+| `--color-error`         | `#B33A32` | Incorrect input and errors                   |
+| `--color-info`          | `#3567A8` | Informational feedback                       |
 
 ### 3.2 Color usage rules
 
@@ -92,16 +92,16 @@ The following palette is a proposed TypeSeekho system inspired by the reference'
 
 Use a stable mapping across lessons, practice, and games. Suggested initial mapping:
 
-| Finger | Suggested color | Example role |
-|---|---|---|
-| Left pinky | `#D96C6C` | Q/A/Z and assigned keys |
-| Left ring | `#E9A15A` | W/S/X |
-| Left middle | `#E4CF58` | E/D/C |
-| Left index | `#79B985` | R/F/V/T/G/B |
-| Right index | `#65B9B4` | Y/H/N/U/J/M |
-| Right middle | `#6E9FE5` | I/K and assigned keys |
-| Right ring | `#A58AD9` | O/L and assigned keys |
-| Right pinky | `#D58AB5` | P, semicolon, and assigned keys |
+| Finger       | Suggested color | Example role                    |
+| ------------ | --------------- | ------------------------------- |
+| Left pinky   | `#D96C6C`       | Q/A/Z and assigned keys         |
+| Left ring    | `#E9A15A`       | W/S/X                           |
+| Left middle  | `#E4CF58`       | E/D/C                           |
+| Left index   | `#79B985`       | R/F/V/T/G/B                     |
+| Right index  | `#65B9B4`       | Y/H/N/U/J/M                     |
+| Right middle | `#6E9FE5`       | I/K and assigned keys           |
+| Right ring   | `#A58AD9`       | O/L and assigned keys           |
+| Right pinky  | `#D58AB5`       | P, semicolon, and assigned keys |
 
 The exact keyboard mapping must be checked against the selected keyboard layout. Do not rely on color alone: show a finger label or accessible description when a key is focused or highlighted.
 
@@ -119,17 +119,17 @@ Keep the font system small. If the chosen fonts are not available, use robust sy
 
 ### 4.2 Type scale
 
-| Style | Desktop size | Weight | Usage |
-|---|---:|---:|---|
-| Display / H1 | 56–72 px | 700–800 | Landing hero, major page headline |
-| H2 | 36–44 px | 700 | Main section heading |
-| H3 | 24–28 px | 650–700 | Feature and card headings |
-| H4 | 18–20 px | 600–700 | Small panel headings |
-| Body large | 18 px | 400–500 | Hero supporting text |
-| Body | 16 px | 400–500 | Standard copy |
-| Small | 14 px | 400–500 | Secondary explanations |
-| Eyebrow / metadata | 11–12 px | 650–750 | Uppercase labels and section metadata |
-| Typing text | 20–28 px | 400–500 | Active lesson/test prompt |
+| Style              | Desktop size |  Weight | Usage                                 |
+| ------------------ | -----------: | ------: | ------------------------------------- |
+| Display / H1       |     56–72 px | 700–800 | Landing hero, major page headline     |
+| H2                 |     36–44 px |     700 | Main section heading                  |
+| H3                 |     24–28 px | 650–700 | Feature and card headings             |
+| H4                 |     18–20 px | 600–700 | Small panel headings                  |
+| Body large         |        18 px | 400–500 | Hero supporting text                  |
+| Body               |        16 px | 400–500 | Standard copy                         |
+| Small              |        14 px | 400–500 | Secondary explanations                |
+| Eyebrow / metadata |     11–12 px | 650–750 | Uppercase labels and section metadata |
+| Typing text        |     20–28 px | 400–500 | Active lesson/test prompt             |
 
 ### 4.3 Typography rules
 
@@ -159,6 +159,7 @@ Use a 4px base spacing scale:
 `4, 8, 12, 16, 24, 32, 48, 64, 80, 96, 120px`
 
 Typical usage:
+
 - Control internal padding: 12–20px.
 - Card padding: 20–28px.
 - Between related elements: 8–16px.
@@ -181,6 +182,7 @@ Typical usage:
 ### 6.1 Primary navigation
 
 Desktop navigation:
+
 - TypeSeekho wordmark on the left.
 - Primary links: Learn, Practice, Play, Test, Progress.
 - A compact profile/settings area on the right if accounts exist.
@@ -198,6 +200,7 @@ Inside the learning application, prioritize navigation over marketing actions. C
 ### 6.3 Navigation states
 
 Each navigation item should support:
+
 - Default.
 - Hover.
 - Keyboard focus.
@@ -215,6 +218,7 @@ Use text and a visual indicator for the active state rather than color alone.
 **Purpose:** Explain the value quickly and direct new or returning users to the next useful action.
 
 Suggested structure:
+
 1. Navigation bar.
 2. Eyebrow label such as “A BETTER WAY TO TYPE”.
 3. Bold hero headline: “Learn to type without looking down.”
@@ -234,6 +238,7 @@ The hero should be visually distinctive but not so tall that users cannot unders
 **Purpose:** Help returning users continue immediately.
 
 Layout:
+
 - Greeting and a concise progress summary.
 - A prominent “Continue lesson” panel.
 - Compact stats for lessons completed, latest test, best WPM, and practice sessions.
@@ -248,6 +253,7 @@ Use a single prominent panel for the next action; keep other information visuall
 **Purpose:** Keep attention on learning and typing.
 
 Layout:
+
 - Lesson title, lesson number, and progress.
 - Brief instruction.
 - Large typing exercise area.
@@ -257,6 +263,7 @@ Layout:
 - A clear next action after completion.
 
 Rules:
+
 - Minimize distracting decoration and animation while the user is typing.
 - Use a clear visual distinction between current, correct, incorrect, and upcoming characters.
 - Do not use color as the only error signal.
@@ -266,12 +273,14 @@ Rules:
 ### 7.4 Practice page
 
 Use a clear category grid:
+
 - By row: Home, Top, Bottom, Numbers.
 - By hand: Left, Right.
 - Real typing: Common words, Sentences.
 - Personalized: Weak keys.
 
 Each practice card should contain:
+
 - Name.
 - One-line purpose.
 - Keys covered or example text.
@@ -283,6 +292,7 @@ The personalized weak-key module should be visually prominent when meaningful da
 ### 7.5 Play page
 
 Use two large game cards:
+
 - **Catch the Letter:** reaction time and key accuracy.
 - **Rocket Typing:** continuous typing, words, and sustained accuracy.
 
@@ -300,6 +310,7 @@ Each card should show a short description, skill focus, last-played or best-scor
 ### 7.7 Progress page
 
 Use a readable analytics layout:
+
 - Summary cards for WPM, accuracy, tests, and lessons.
 - A line chart for speed and accuracy trends.
 - Lesson completion overview.
@@ -319,12 +330,14 @@ Build reusable components with consistent spacing and states.
 ### 8.1 Buttons
 
 Variants:
+
 - **Primary:** filled primary green, used for the main action.
 - **Secondary:** neutral surface with border.
 - **Tertiary/Ghost:** text-first action for low-priority controls.
 - **Danger:** reserved for destructive actions such as clearing data.
 
 Requirements:
+
 - Minimum target height around 44px.
 - Visible keyboard focus ring.
 - Hover, pressed, disabled, and loading states.
@@ -333,6 +346,7 @@ Requirements:
 ### 8.2 Cards
 
 Variants:
+
 - Standard information card.
 - Interactive navigation card.
 - Lesson card with completion state.
@@ -345,6 +359,7 @@ Interactive cards must show hover and keyboard-focus states. Do not make a whole
 ### 8.3 Badges and status labels
 
 Examples:
+
 - BEGINNER
 - CURRENT LESSON
 - COMPLETED
@@ -364,6 +379,7 @@ Use compact badges with adequate contrast. Do not communicate completion or erro
 ### 8.5 Typing exercise component
 
 States:
+
 - Not started.
 - Active.
 - Correct character.
@@ -377,6 +393,7 @@ Keep this component isolated from unrelated page state so its input handling rem
 ### 8.6 Keyboard key component
 
 Each key should support:
+
 - Default.
 - Target key.
 - Correctly pressed.
@@ -409,17 +426,20 @@ Use motion to clarify state changes, not to decorate every interaction.
 ## 10. Responsive Behavior
 
 ### Desktop: 1024px and wider
+
 - Use split layouts for hero sections and dashboards.
 - Display the on-screen keyboard beside or below the typing area depending on available width.
 - Use multi-column cards where it improves scanning.
 
 ### Tablet: 768–1023px
+
 - Reduce grid columns.
 - Stack panels when needed.
 - Keep the typing prompt and keyboard large enough to read.
 - Avoid cramped sidebars.
 
 ### Mobile: under 768px
+
 - Use a single-column layout for most content.
 - Keep navigation compact and accessible.
 - Stack stat cards and recommendation panels.
@@ -449,6 +469,7 @@ Use motion to clarify state changes, not to decorate every interaction.
 Tone: encouraging, plain-spoken, specific, lightly playful.
 
 Preferred examples:
+
 - “Start with the home row.”
 - “Good work. Accuracy comes first.”
 - “These three keys could use a little more practice.”
@@ -456,6 +477,7 @@ Preferred examples:
 - “Your progress is saved on this device.”
 
 Avoid:
+
 - Shaming language such as “You are bad at typing.”
 - Unsupported claims such as “Become an expert in one day.”
 - Excessive exclamation marks.
@@ -486,9 +508,9 @@ Suggested CSS custom properties:
   --color-error: #b33a32;
   --color-info: #3567a8;
 
-  --font-display: "DM Sans", "Inter", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-typing: "JetBrains Mono", "IBM Plex Mono", monospace;
+  --font-display: 'DM Sans', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-typing: 'JetBrains Mono', 'IBM Plex Mono', monospace;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -538,6 +560,7 @@ Before release, verify:
 Use this document as the visual source of truth for TypeSeekho.
 
 Recommended implementation order:
+
 1. Establish global color, typography, spacing, radius, and container tokens.
 2. Build shared navigation, buttons, cards, badges, and progress components.
 3. Implement the Home and Learning Dashboard layouts.

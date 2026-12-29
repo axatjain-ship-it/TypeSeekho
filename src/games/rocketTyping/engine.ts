@@ -198,9 +198,9 @@ export function createInitialRocketTypingState(
   const settings = resolveConfig(config);
 
   const savedConfig: RocketTypingConfig = {
-  ...config,
-  ...(config.words ? { words: { ...config.words } } : {}),
-};
+    ...config,
+    ...(config.words ? { words: { ...config.words } } : {}),
+  };
 
   return {
     status: 'playing',

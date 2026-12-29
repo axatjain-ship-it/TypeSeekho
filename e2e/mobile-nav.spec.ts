@@ -1,4 +1,3 @@
-
 import { expect, test } from '@playwright/test';
 
 test('shows mobile navigation below 768px and navigates between routes', async ({

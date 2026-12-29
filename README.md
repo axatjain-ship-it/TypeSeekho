@@ -19,30 +19,30 @@ TypeSeekho is a browser-based typing learning platform designed to help users im
 
 <!-- Add screenshots to public/screenshots/ and replace these placeholders. -->
 
-| Home Dashboard | Learning Experience |
-|---|---|
+| Home Dashboard                                | Learning Experience                                   |
+| --------------------------------------------- | ----------------------------------------------------- |
 | <!-- ![Home](public/screenshots/home.png) --> | <!-- ![Learning](public/screenshots/learning.png) --> |
 
-| Typing Practice | Progress Dashboard |
-|---|---|
+| Typing Practice                                       | Progress Dashboard                                    |
+| ----------------------------------------------------- | ----------------------------------------------------- |
 | <!-- ![Practice](public/screenshots/practice.png) --> | <!-- ![Progress](public/screenshots/progress.png) --> |
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| React 19 | User interface |
-| TypeScript | Type safety |
-| Vite | Development and production builds |
-| Tailwind CSS | Styling |
-| React Router | Application navigation |
-| Dexie.js / IndexedDB | Local data persistence |
-| Recharts | Progress visualizations |
-| Lucide React | Icons |
-| Vitest | Unit and component testing |
-| React Testing Library | UI testing |
-| Playwright | End-to-end testing |
-| axe-core | Accessibility testing |
+| Technology            | Purpose                           |
+| --------------------- | --------------------------------- |
+| React 19              | User interface                    |
+| TypeScript            | Type safety                       |
+| Vite                  | Development and production builds |
+| Tailwind CSS          | Styling                           |
+| React Router          | Application navigation            |
+| Dexie.js / IndexedDB  | Local data persistence            |
+| Recharts              | Progress visualizations           |
+| Lucide React          | Icons                             |
+| Vitest                | Unit and component testing        |
+| React Testing Library | UI testing                        |
+| Playwright            | End-to-end testing                |
+| axe-core              | Accessibility testing             |
 
 ## 🚀 Getting Started
 

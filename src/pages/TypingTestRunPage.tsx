@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 
@@ -41,9 +40,7 @@ function isValidTestState(value: unknown): value is TestRouteState {
   );
 }
 
-function getRandomPassage(
-  difficulty: TypingTestDifficulty,
-): TypingTestPassage {
+function getRandomPassage(difficulty: TypingTestDifficulty): TypingTestPassage {
   const passages = getTypingPassages(difficulty);
 
   const randomIndex = Math.floor(Math.random() * passages.length);
@@ -79,11 +76,12 @@ function TypingTestSession({
 }: TypingTestSessionProps) {
   const navigate = useNavigate();
 
-  const [testResult, setTestResult] =
-    useState<TypingTestCompletion | null>(null);
+  const [testResult, setTestResult] = useState<TypingTestCompletion | null>(
+    null,
+  );
 
-  const [passage, setPassage] = useState<TypingTestPassage>(
-    () => getRandomPassage(difficulty),
+  const [passage, setPassage] = useState<TypingTestPassage>(() =>
+    getRandomPassage(difficulty),
   );
 
   const [attempt, setAttempt] = useState(0);

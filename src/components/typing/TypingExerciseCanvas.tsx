@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -77,26 +76,15 @@ export function TypingExerciseCanvas({
 
   const uncorrectedErrors = state.enteredChars.length - correctEntries;
 
-  const grossWpm = calculateGrossWPM(
-    state.cursorPosition,
-    elapsedMinutes,
-  );
+  const grossWpm = calculateGrossWPM(state.cursorPosition, elapsedMinutes);
 
-  const netWpm = calculateNetWPM(
-    grossWpm,
-    uncorrectedErrors,
-    elapsedMinutes,
-  );
+  const netWpm = calculateNetWPM(grossWpm, uncorrectedErrors, elapsedMinutes);
 
-  const accuracy = calculateAccuracy(
-    correctEntries,
-    state.enteredChars.length,
-  );
+  const accuracy = calculateAccuracy(correctEntries, state.enteredChars.length);
 
   const targetCharacter = state.promptText[state.cursorPosition];
 
-  const targetKey =
-    targetCharacter === ' ' ? 'Space' : targetCharacter;
+  const targetKey = targetCharacter === ' ' ? 'Space' : targetCharacter;
 
   // Track typing feedback for the virtual keyboard.
   useEffect(() => {
@@ -104,7 +92,6 @@ export function TypingExerciseCanvas({
       previousPromptRef.current = promptText;
       previousCursorRef.current = state.cursorPosition;
 
-       
       setTypingFeedback((current) => ({
         ...current,
         key: undefined,
@@ -124,14 +111,13 @@ export function TypingExerciseCanvas({
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setTypingFeedback((current) => ({
           key: typedCharacter === ' ' ? 'Space' : typedCharacter,
-          correct:
-            typedCharacter === state.promptText[typedIndex],
+          correct: typedCharacter === state.promptText[typedIndex],
           id: current.id + 1,
         }));
       }
     } else if (currentCursor < previousCursor) {
       // Clear old feedback when Backspace is pressed.
-       
+
       setTypingFeedback((current) => ({
         ...current,
         key: undefined,
@@ -139,12 +125,7 @@ export function TypingExerciseCanvas({
     }
 
     previousCursorRef.current = currentCursor;
-  }, [
-    promptText,
-    state.cursorPosition,
-    state.enteredChars,
-    state.promptText,
-  ]);
+  }, [promptText, state.cursorPosition, state.enteredChars, state.promptText]);
 
   // Preserve the original completion callback behavior.
   useEffect(() => {
@@ -193,19 +174,15 @@ export function TypingExerciseCanvas({
 
       {showVirtualKeyboard && (
         <VirtualKeyboard
-          {...(
-            state.status !== 'completed' && targetKey !== undefined
-              ? { targetKey }
-              : {}
-          )}
-          {...(
-            typingFeedback.key !== undefined
-              ? {
-                  lastTypedKey: typingFeedback.key,
-                  lastTypedCorrect: typingFeedback.correct,
-                }
-              : {}
-          )}
+          {...(state.status !== 'completed' && targetKey !== undefined
+            ? { targetKey }
+            : {})}
+          {...(typingFeedback.key !== undefined
+            ? {
+                lastTypedKey: typingFeedback.key,
+                lastTypedCorrect: typingFeedback.correct,
+              }
+            : {})}
           typingFeedbackId={typingFeedback.id}
           showFingerIndicator
         />

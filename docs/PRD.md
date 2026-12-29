@@ -7,15 +7,19 @@
 ## 1. Product Overview
 
 ### 1.1 Product vision
+
 Build a modern, interactive typing platform that helps people learn touch typing, develop correct finger-placement habits, improve speed and accuracy, and understand their progress through guided lessons, personalized practice, typing games, and timed tests.
 
 ### 1.2 Problem statement
+
 Many people type with incorrect finger placement, look down at the keyboard, and struggle to improve consistently. Tools that focus mainly on speed may not provide enough structured instruction, targeted practice, engaging learning activities, or useful progress feedback.
 
 TypeSeekho addresses these needs through a progressive curriculum, visual finger guidance, personalized drills, gamification, and performance tracking.
 
 ### 1.3 Product summary
+
 The product has six main areas:
+
 - **Home:** Overview of learning progress and recommended next activity.
 - **Learn:** A structured, progressive 10-lesson typing course.
 - **Practice:** Open drills organized by keyboard row, hand, words, and sentences.
@@ -35,6 +39,7 @@ The product has six main areas:
 ## 3. Goals and Non-Goals
 
 ### 3.1 Goals
+
 1. Teach correct finger placement and touch-typing habits.
 2. Help users improve accuracy before prioritizing speed.
 3. Identify weak keys and recommend relevant practice.
@@ -43,6 +48,7 @@ The product has six main areas:
 6. Offer a responsive, accessible, privacy-conscious experience.
 
 ### 3.2 Non-goals for the MVP
+
 - Social networking or chat.
 - Competitive public leaderboards.
 - Native mobile applications.
@@ -53,7 +59,9 @@ The product has six main areas:
 ## 4. Core Functional Requirements
 
 ### 4.1 Home dashboard
+
 The home page should show:
+
 - Lessons completed out of 10.
 - Latest and best typing test results.
 - Number of tests taken.
@@ -62,11 +70,13 @@ The home page should show:
 - Quick links to Learn, Practice, Play, Test, and Progress.
 
 **Acceptance criteria**
+
 - Dashboard values update after activities are completed.
 - New users see a clear starting action.
 - The dashboard provides useful empty states when no activity has been completed.
 
 ### 4.2 Structured typing lessons
+
 Provide 10 lessons in this order:
 
 1. **Meet the keyboard:** Introduce the keyboard and finger assignments for A, S, D, F, J, K, L, and semicolon. Allow exploration without a score.
@@ -81,6 +91,7 @@ Provide 10 lessons in this order:
 10. **Real sentences:** Type sentences using capitalization and punctuation.
 
 Requirements:
+
 - Display lesson instructions and relevant keys.
 - Use consistent colors to indicate which finger should press each key.
 - Show the target text, current position, and immediate typing feedback.
@@ -91,13 +102,16 @@ Requirements:
 **Star thresholds:** Award one star at 70% accuracy, two stars at 85%, and three stars at 95%. Thresholds should be configurable. Lesson-specific passing requirements must be clearly displayed; the default for scored lessons is 85% unless a lesson specifies otherwise.
 
 **Acceptance criteria**
+
 - Users cannot access locked lessons through normal navigation.
 - Passing a lesson unlocks the next lesson.
 - Star awards match the configured accuracy thresholds.
 - Refreshing the page does not erase saved progress.
 
 ### 4.3 Personalized practice
+
 Provide drills for:
+
 - Home row.
 - Top row.
 - Bottom row.
@@ -108,6 +122,7 @@ Provide drills for:
 - Full sentences with punctuation and capitalization.
 
 Requirements:
+
 - Practice should be available without lesson-unlocking restrictions.
 - Show the keys covered by each drill.
 - Provide immediate feedback and a completion summary.
@@ -116,12 +131,15 @@ Requirements:
 - Allow users to repeat a drill.
 
 **Acceptance criteria**
+
 - Each practice category launches the correct drill.
 - Weak-key recommendations update as new performance data is recorded.
 - Users can practise freely without altering lesson-unlock rules.
 
 ### 4.4 Typing games
+
 **Game A — Catch the Letter**
+
 - Letters fall toward the bottom of the screen.
 - The user presses the matching key before the letter reaches the ground.
 - Track score, accuracy, streak, and level.
@@ -129,18 +147,22 @@ Requirements:
 - Include a challenge mode and unlocked levels.
 
 **Game B — Rocket Typing**
+
 - Correctly typed letters and words power a rocket through stages.
 - Start with a small set of home-row keys and introduce more complex content over time.
 - Track stage, score, accuracy, and progress.
 
 Both games must:
+
 - Reward accuracy as well as speed.
 - Send key-level performance data to the weak-key system.
 - Provide clear instructions, pause/restart controls, and end-of-game summaries.
 - Support keyboard-first interaction.
 
 ### 4.5 Typing tests
+
 Requirements:
+
 - Offer timed typing tests with configurable durations and difficulty levels.
 - Display a prompt and clearly indicate the current typing position.
 - Calculate words per minute (WPM), accuracy, correct characters, incorrect characters, and missed characters.
@@ -149,12 +171,15 @@ Requirements:
 - Avoid recording typed content beyond what is needed to calculate the session result.
 
 **Suggested metric definitions**
+
 - **Gross WPM:** total characters typed divided by 5, divided by elapsed minutes.
 - **Accuracy:** correct character entries divided by total character entries, multiplied by 100. The implementation must define how corrections and backspaces are handled and apply that rule consistently.
 - **Net WPM:** gross WPM adjusted for errors, if included. Document the chosen formula in the interface or help page.
 
 ### 4.6 Progress and analytics
+
 Provide sections for:
+
 - Overview.
 - Learning progress.
 - Game performance.
@@ -164,6 +189,7 @@ Provide sections for:
 - User data management.
 
 Display:
+
 - Lessons completed and stars earned.
 - Typing speed and accuracy trends.
 - Test history and personal bests.
@@ -172,11 +198,13 @@ Display:
 - Recommended next activity.
 
 **Acceptance criteria**
+
 - Progress summaries reflect saved activity records.
 - Empty states explain how to start collecting progress.
 - Users can inspect and delete stored progress.
 
 ### 4.7 Finger guide and keyboard visualization
+
 - Display an interactive keyboard.
 - Assign each key a finger and consistent visual color.
 - Explain home position and proper finger assignments.
@@ -184,6 +212,7 @@ Display:
 - Ensure finger assignments remain consistent across lessons, practice, and games.
 
 ### 4.8 Privacy and data controls
+
 - Store progress locally in the browser by default.
 - Offer optional account-based synchronization if accounts are implemented.
 - Explain what information is stored and why.
@@ -233,6 +262,7 @@ The exact minimum sample size, weighting by activity type, and recommendation th
 ## 7. Information Architecture
 
 Primary navigation:
+
 - Home
 - Learn
 - Practice
@@ -242,6 +272,7 @@ Primary navigation:
 - Help
 
 Secondary/help pages:
+
 - Finger Guide
 - History
 - Pricing (future, if monetization is introduced)
@@ -263,6 +294,7 @@ Secondary/help pages:
 ## 9. Technical Planning Requirements
 
 Before implementation, select and document:
+
 - Frontend framework and styling approach.
 - State management and routing.
 - Local persistence strategy.
@@ -277,6 +309,7 @@ The architecture should support local-first usage and allow optional synchroniza
 ## 10. MVP Prioritization (MoSCoW)
 
 ### Must have
+
 - Responsive application shell and navigation.
 - Ten progressive lessons.
 - Interactive keyboard and finger guide.
@@ -288,6 +321,7 @@ The architecture should support local-first usage and allow optional synchroniza
 - Data-clearing controls.
 
 ### Should have
+
 - Achievement system.
 - Detailed performance charts.
 - Configurable test durations and difficulty.
@@ -295,12 +329,14 @@ The architecture should support local-first usage and allow optional synchroniza
 - Exportable progress summaries.
 
 ### Could have
+
 - Optional accounts and cross-device synchronization.
 - Additional keyboard layouts and languages.
 - Custom practice content.
 - More games and themed challenges.
 
 ### Won't have in the initial MVP
+
 - Public leaderboards and social features.
 - Paid subscriptions.
 - Native mobile applications.
@@ -309,6 +345,7 @@ The architecture should support local-first usage and allow optional synchroniza
 ## 11. Success Metrics
 
 Track the following metrics without collecting typed content:
+
 - **Activation rate:** percentage of new users who complete their first meaningful lesson or practice activity.
 - **Lesson completion rate:** percentage of started lessons that are completed.
 - **Course completion rate:** percentage of users who complete all 10 lessons.
@@ -354,6 +391,7 @@ Establish baseline measurements after launch and set numerical targets once earl
 ## 15. Definition of Done
 
 The MVP is ready when:
+
 - All Must-have features work as specified.
 - Lesson progression, scoring, and typing metrics pass automated tests.
 - Progress persists across reloads.

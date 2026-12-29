@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { expect, type Page,test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 // Get the complete typing prompt after its characters become visible.
 async function getTypingPrompt(page: Page): Promise<string> {
@@ -121,7 +121,7 @@ test.describe('TypeSeekho user journeys', () => {
 
     await expect(
       page.getByRole('heading', {
-        level: 2,
+        level: 1,
         name: 'Meet the keyboard',
       }),
     ).toBeVisible();

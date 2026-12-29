@@ -1,4 +1,3 @@
-
 export type TypingTestDifficulty = 'easy' | 'medium' | 'hard';
 
 export interface TypingTestPassage {
@@ -279,9 +278,7 @@ export function validateTypingTestCatalog(): {
     }
 
     for (const passage of passages) {
-      const actualWordCount = passage.text
-        .split(/\s+/)
-        .filter(Boolean).length;
+      const actualWordCount = passage.text.split(/\s+/).filter(Boolean).length;
 
       if (actualWordCount < 300) {
         errors.push(

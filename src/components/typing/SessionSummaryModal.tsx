@@ -1,4 +1,3 @@
-
 import * as Dialog from '@radix-ui/react-dialog';
 
 import type { KeyOutcomesMap } from '../../engine/typingStateMachine';
@@ -50,9 +49,7 @@ export function SessionSummaryModal({
     .sort((a, b) => b[1].incorrect - a[1].incorrect);
 
   const showStars = stars !== undefined;
-  const safeStars = showStars
-    ? Math.min(3, Math.max(0, Math.floor(stars)))
-    : 0;
+  const safeStars = showStars ? Math.min(3, Math.max(0, Math.floor(stars))) : 0;
 
   return (
     <Dialog.Root

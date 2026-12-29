@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import type {
@@ -123,8 +122,7 @@ function isPressedKey(key: KeyboardKey, lastTypedKey?: string): boolean {
   const typed = normalizeTarget(lastTypedKey);
 
   return (
-    normalizeTarget(key.label) === typed ||
-    normalizeTarget(key.code) === typed
+    normalizeTarget(key.label) === typed || normalizeTarget(key.code) === typed
   );
 }
 
@@ -138,8 +136,9 @@ export function VirtualKeyboard({
   typingFeedbackId = 0,
   className = '',
 }: VirtualKeyboardProps) {
-  const [selectedFinger, setSelectedFinger] =
-    useState<KeyboardFinger | null>(null);
+  const [selectedFinger, setSelectedFinger] = useState<KeyboardFinger | null>(
+    null,
+  );
 
   const [showFingerColors, setShowFingerColors] = useState(true);
 
@@ -207,8 +206,7 @@ export function VirtualKeyboard({
                   );
 
                 const isFingerHighlighted =
-                  Boolean(activeFinger) &&
-                  keyboardKey.finger === activeFinger;
+                  Boolean(activeFinger) && keyboardKey.finger === activeFinger;
 
                 const isPressed = isPressedKey(keyboardKey, lastTypedKey);
 

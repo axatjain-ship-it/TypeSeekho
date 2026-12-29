@@ -12,7 +12,10 @@ interface PageFrameProps {
 function PageFrame({ title, description, children }: PageFrameProps) {
   return (
     <section className="w-full">
-      <Link to="/" className="text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]">
+      <Link
+        to="/"
+        className="text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
+      >
         ← TypeSeekho Home
       </Link>
 

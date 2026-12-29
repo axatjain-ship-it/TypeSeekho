@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -16,9 +15,7 @@ describe('Typing Test Passages Catalog', () => {
 
   it('contains at least 300 words in every passage', () => {
     for (const passage of allTypingTestPassages) {
-      const actualWordCount = passage.text
-        .split(/\s+/)
-        .filter(Boolean).length;
+      const actualWordCount = passage.text.split(/\s+/).filter(Boolean).length;
 
       expect(
         actualWordCount,
@@ -29,9 +26,7 @@ describe('Typing Test Passages Catalog', () => {
 
   it('stores accurate word counts', () => {
     for (const passage of allTypingTestPassages) {
-      const actualWordCount = passage.text
-        .split(/\s+/)
-        .filter(Boolean).length;
+      const actualWordCount = passage.text.split(/\s+/).filter(Boolean).length;
 
       expect(passage.wordCount).toBe(actualWordCount);
     }
